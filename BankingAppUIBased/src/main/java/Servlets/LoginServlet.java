@@ -63,6 +63,8 @@ public class LoginServlet extends HttpServlet {
                     rd.include(req,resp);
                 } else {
                     HttpSession session = req.getSession();
+
+                    session.setAttribute("user", user);
                     session.setAttribute("name_key", user.getName());
 
                     RequestDispatcher rd = req.getRequestDispatcher("userDashboard.jsp");
